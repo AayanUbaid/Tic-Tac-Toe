@@ -9,61 +9,25 @@ def game(board):
 # game(board)
 
 
+
 def logic(board):
-    if board[0] == '✅' and board[1] == '✅' and board[2] == '✅':
-        print('Congrats, Player 1 Wins')
-        return True
-    elif board[0] == '✅' and board[3] == '✅' and board[6] == '✅':
-        print('Congrats, Player 1 Wins')
-        return True
-    elif board[3] == '✅' and board[4] == '✅' and board[5] == '✅':
-        print('Congrats, Player 1 Wins')
-        return True
-    elif board[6] == '✅' and board[7] == '✅' and board[8] == '✅':
-        print('Congrats, Player 1 Wins')
-        return True
-    elif board[1] == '✅' and board[4] == '✅' and board[7] == '✅':
-        print('Congrats, Player 1 Wins')
-        return True
-    elif board[2] == '✅' and board[5] == '✅' and board[8] == '✅':
-        print('Congrats, Player 1 Wins')
-        return True
-    elif board[0] == '✅' and board[4] == '✅' and board[8] == '✅':
-        print('Congrats, Player 1 Wins')
-        return True
-    elif board[2] == '✅' and board[4] == '✅' and board[6] == '✅':
-        print('Congrats, Player 1 Wins')
-        return True        
-    
-    elif board[0] == '❎' and board[1] == '❎' and board[2] == '❎':
-        print('Congrats, Player 2 Wins')
-        return True
-    elif board[0] == '❎' and board[3] == '❎' and board[6] == '❎':
-        print('Congrats, Player 2 Wins')
-        return True
-    elif board[3] == '❎' and board[4] == '❎' and board[5] == '❎':
-        print('Congrats, Player 2 Wins')
-        return True
-    elif board[6] == '❎' and board[7] == '❎' and board[8] == '❎':
-        print('Congrats, Player 2 Wins')
-        return True
-    elif board[1] == '❎' and board[4] == '❎' and board[7] == '❎':
-        print('Congrats, Player 2 Wins')
-        return True
-    elif board[2] == '❎' and board[5] == '❎' and board[8] == '❎':
-        print('Congrats, Player 2 Wins')
-        return True
-    elif board[0] == '❎' and board[4] == '❎' and board[8] == '❎':
-        print('Congrats, Player 2 Wins')
-        return True
-    elif board[2] == '❎' and board[4] == '❎' and board[6] == '❎':
-        print('Congrats, Player 2 Wins')
-        return True
+    winning_combinations = [[0,1,2],[0,3,6],[3,4,5],[6,7,8],[1,4,7],[2,5,8],[0,4,8],[2,4,6]]
+    for win in winning_combinations:    
+        if all(board[i] == '✅' for i in win):
+            print('Congrats, Player 1 Wins')
+            return True
+        elif all(board[i] == '❎'for i in win):
+            print('Congrats, Player 2 Wins')
+            return True
         
 
 def inputs(board):
     for i in range(len(board)):
-        game(board)
+        game(board)        
+        print("0 | 1 | 2")
+        print("3 | 4 | 5")
+        print("6 | 7 | 8")
+
         if i%2 == 0:
             position = int(input("Player 1, Enter the position you have to mark: "))
             board[position] = '✅'
